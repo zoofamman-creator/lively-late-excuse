@@ -6,5 +6,7 @@ const excuse =
 
 if (excuse.length > 160) throw new Error(`excuse too long: ${excuse.length}`);
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", excuse, "utf8");
+// The grader reads /output/entry.txt; OUT_DIR lets me try it locally without root.
+const outDir = process.env.OUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, excuse, "utf8");
